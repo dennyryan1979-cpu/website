@@ -3,21 +3,25 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>VJ // EFFECT RANDOMIZER</title>
+<title>Effect randomiser</title>
 <style>
   :root{
-    --bg:#F1EDE3;
-    --text:#002FA7;
-    --accent:#002FA7;
-    --danger:#E5231B;
-    --border:rgba(0,47,167,0.25);
+    --bg:#F6F6F3;
+    --surface:#FBFBF9;
+    --text:#161616;
+    --accent:#161616;
+    --muted:#5F5F5B;
+    --danger:#161616;
+    --border:#C9C9C3;
+    --hair:#E4E4E0;
   }
   *{ box-sizing:border-box; }
   html,body{ height:100%; margin:0; }
   body{
     background:var(--bg);
     color:var(--text);
-    font-family:'Courier New', Courier, monospace;
+    font-family:-apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing:antialiased;
     display:flex;
     flex-direction:column;
     height:100vh;
@@ -44,8 +48,8 @@
     display:flex;
     gap:8px;
     padding:8px 12px;
-    border-top:1px solid var(--border);
-    background:var(--bg);
+    border-top:1px solid var(--hair);
+    background:var(--surface);
   }
   .source-slot{
     flex:1 1 0;
@@ -54,11 +58,10 @@
     justify-content:center;
     gap:8px;
     height:36px;
-    border:1px dashed var(--accent);
-    font-size:11px;
-    letter-spacing:2px;
-    text-transform:uppercase;
-    color:var(--accent);
+    border:1px dashed var(--border);
+    border-radius:6px;
+    font-size:13px;
+    color:var(--muted);
     transition:background 0.15s, color 0.15s, border-color 0.15s;
     overflow:hidden;
     white-space:nowrap;
@@ -66,7 +69,7 @@
     cursor:default;
   }
   .source-slot.dragover{
-    background:rgba(200,184,154,0.06);
+    background:rgba(22,22,22,0.04);
     color:var(--text);
     border-color:var(--text);
   }
@@ -76,7 +79,7 @@
     justify-content:flex-start;
   }
   .source-num{
-    color:var(--danger);
+    color:var(--text);
     font-weight:bold;
     flex:0 0 auto;
   }
@@ -91,7 +94,7 @@
     flex-direction:column;
     gap:8px;
     padding-bottom:10px;
-    border-bottom:1px solid var(--border);
+    border-bottom:1px solid var(--hair);
   }
   .mixer-row{
     display:flex;
@@ -99,10 +102,8 @@
     gap:10px;
   }
   .mixer-label{
-    font-size:11px;
-    letter-spacing:2px;
-    text-transform:uppercase;
-    color:var(--accent);
+    font-size:13px;
+    color:var(--muted);
     min-width:60px;
   }
   .mixer-btn{
@@ -110,15 +111,17 @@
     color:var(--text);
     border:1px solid var(--border);
     font-family:inherit;
-    font-size:11px;
-    width:32px;
-    height:28px;
+    font-size:13px;
+    width:34px;
+    height:30px;
+    border-radius:6px;
     cursor:pointer;
   }
-  .mixer-btn:hover{ border-color:var(--danger); color:var(--danger); }
+  .mixer-btn:hover{ border-color:var(--text); }
   .mixer-btn.active{
-    border-color:var(--danger);
-    color:var(--danger);
+    background:var(--text);
+    border-color:var(--text);
+    color:#FFFFFF;
   }
   .mixer-row input[type="range"]{
     flex:1 1 auto;
@@ -130,21 +133,22 @@
   }
   .mixer-row input[type="range"]::-webkit-slider-thumb{
     -webkit-appearance:none;
-    width:10px; height:10px;
+    width:12px; height:12px;
     background:var(--accent);
-    border-radius:0;
+    border-radius:50%;
     cursor:pointer;
   }
   .mixer-row input[type="range"]::-moz-range-thumb{
-    width:10px; height:10px;
+    width:12px; height:12px;
     background:var(--accent);
     border:none;
-    border-radius:0;
+    border-radius:50%;
     cursor:pointer;
   }
   .mixer-row .val{
-    font-size:11px;
-    color:var(--accent);
+    font-size:13px;
+    color:var(--muted);
+    font-variant-numeric:tabular-nums;
     min-width:30px;
     text-align:right;
   }
@@ -158,49 +162,46 @@
     z-index:5;
   }
   #toolbar button{
-    background:var(--bg);
+    background:rgba(251,251,249,0.94);
     color:var(--text);
     border:1px solid var(--border);
     font-family:inherit;
-    font-size:11px;
-    letter-spacing:2px;
-    text-transform:uppercase;
+    font-size:13px;
     padding:8px 12px;
+    border-radius:6px;
     cursor:pointer;
     display:flex;
     align-items:center;
     gap:6px;
   }
   #toolbar button:hover{
-    border-color:var(--danger);
-    color:var(--danger);
+    border-color:var(--text);
   }
   #backBtn{
-    background:var(--bg);
-    color:var(--accent);
+    background:rgba(251,251,249,0.94);
+    color:var(--text);
     border:1px solid var(--border);
     font-family:inherit;
-    font-size:11px;
-    letter-spacing:2px;
-    text-transform:uppercase;
+    font-size:13px;
     padding:8px 12px;
+    border-radius:6px;
     cursor:pointer;
     text-decoration:none;
     display:flex;
     align-items:center;
   }
   #backBtn:hover{
-    border-color:var(--danger);
-    color:var(--danger);
+    border-color:var(--text);
   }
   #recordBtn.active{
-    border-color:var(--danger);
-    color:var(--danger);
+    background:var(--text);
+    border-color:var(--text);
+    color:#FFFFFF;
   }
   .rec-dot{
     width:8px; height:8px;
     border-radius:50%;
-    background:var(--danger);
+    background:#FFFFFF;
     display:inline-block;
     flex:0 0 auto;
     animation:blink 1s infinite;
@@ -222,12 +223,10 @@
   }
   .badge{
     background:var(--danger);
-    color:#F1EDE3;
-    font-size:10px;
-    letter-spacing:2px;
-    text-transform:uppercase;
+    color:#FFFFFF;
+    font-size:12px;
     padding:4px 8px;
-    border-radius:2px;
+    border-radius:4px;
     width:fit-content;
     font-weight:bold;
   }
@@ -235,26 +234,24 @@
   /* Controls panel */
   #controls{
     flex:0 0 auto;
-    border-top:1px solid var(--border);
-    background:var(--bg);
+    border-top:1px solid var(--hair);
+    background:var(--surface);
     display:flex;
     flex-direction:column;
   }
   #panelToggle{
     width:100%;
-    background:var(--bg);
-    color:var(--accent);
+    background:var(--surface);
+    color:var(--text);
     border:none;
-    border-bottom:1px solid var(--border);
+    border-bottom:1px solid var(--hair);
     font-family:inherit;
-    font-size:11px;
-    letter-spacing:3px;
-    text-transform:uppercase;
+    font-size:13px;
     padding:8px;
     cursor:pointer;
     text-align:center;
   }
-  #panelToggle:hover{ color:var(--danger); }
+  #panelToggle:hover{ color:var(--muted); }
   #panelBody{
     padding:12px 16px;
     display:flex;
@@ -275,7 +272,7 @@
     align-items:center;
     gap:10px;
     padding:6px 0;
-    border-bottom:1px solid var(--border);
+    border-bottom:1px solid var(--hair);
     flex:1 1 300px;
     max-width:460px;
     min-width:0;
@@ -284,16 +281,15 @@
     display:flex;
     align-items:center;
     gap:8px;
-    font-size:11px;
-    letter-spacing:2px;
-    text-transform:uppercase;
+    font-size:13px;
     width:120px;
     flex:0 0 120px;
     cursor:pointer;
   }
   .effect-row input[type="checkbox"]{
     appearance:none;
-    width:13px; height:13px;
+    width:14px; height:14px;
+    border-radius:3px;
     border:1px solid var(--border);
     background:var(--bg);
     cursor:pointer;
@@ -314,21 +310,22 @@
   }
   .effect-row input[type="range"]::-webkit-slider-thumb{
     -webkit-appearance:none;
-    width:10px; height:10px;
+    width:12px; height:12px;
     background:var(--accent);
-    border-radius:0;
+    border-radius:50%;
     cursor:pointer;
   }
   .effect-row input[type="range"]::-moz-range-thumb{
-    width:10px; height:10px;
+    width:12px; height:12px;
     background:var(--accent);
     border:none;
-    border-radius:0;
+    border-radius:50%;
     cursor:pointer;
   }
   .effect-row .val{
-    font-size:11px;
-    color:var(--accent);
+    font-size:13px;
+    color:var(--muted);
+    font-variant-numeric:tabular-nums;
     min-width:30px;
     flex:0 0 30px;
     text-align:right;
@@ -339,14 +336,12 @@
     align-items:center;
     gap:8px;
     padding:4px 0 8px 0;
-    border-bottom:1px solid var(--border);
+    border-bottom:1px solid var(--hair);
     margin-top:-4px;
   }
   .effect-sub .ch-label{
-    font-size:10px;
-    letter-spacing:2px;
-    text-transform:uppercase;
-    color:var(--accent);
+    font-size:12px;
+    color:var(--muted);
     min-width:14px;
     flex:0 0 auto;
   }
@@ -360,21 +355,22 @@
   }
   .effect-sub input[type="range"]::-webkit-slider-thumb{
     -webkit-appearance:none;
-    width:10px; height:10px;
+    width:12px; height:12px;
     background:var(--accent);
-    border-radius:0;
+    border-radius:50%;
     cursor:pointer;
   }
   .effect-sub input[type="range"]::-moz-range-thumb{
-    width:10px; height:10px;
+    width:12px; height:12px;
     background:var(--accent);
     border:none;
-    border-radius:0;
+    border-radius:50%;
     cursor:pointer;
   }
   .effect-sub .val{
-    font-size:11px;
-    color:var(--accent);
+    font-size:13px;
+    color:var(--muted);
+    font-variant-numeric:tabular-nums;
     min-width:26px;
     text-align:right;
     flex:0 0 auto;
@@ -391,30 +387,31 @@
     gap:10px;
     flex-wrap:wrap;
     padding-top:8px;
-    border-top:1px solid var(--border);
+    border-top:1px solid var(--hair);
   }
   #actions button, #actions select{
     background:var(--bg);
     color:var(--text);
     border:1px solid var(--border);
     font-family:inherit;
-    font-size:11px;
-    letter-spacing:2px;
-    text-transform:uppercase;
+    font-size:13px;
     padding:8px 14px;
+    border-radius:6px;
     cursor:pointer;
   }
   #actions button:hover{
-    border-color:var(--danger);
-    color:var(--danger);
+    border-color:var(--text);
   }
-  #randomizeBtn{
-    border-color:var(--danger);
-    color:var(--danger);
+  #actions #randomizeBtn{
+    background:var(--text);
+    border-color:var(--text);
+    color:#FFFFFF;
   }
+  #actions #randomizeBtn:hover{ background:#3A3A38; border-color:#3A3A38; }
   #autoBtn.active{
-    border-color:var(--danger);
-    color:var(--danger);
+    background:var(--text);
+    border-color:var(--text);
+    color:#FFFFFF;
   }
   .auto-group{
     display:flex;
@@ -423,16 +420,16 @@
     margin-left:auto;
   }
   #countdown{
-    font-size:11px;
-    color:var(--accent);
-    letter-spacing:2px;
+    font-size:13px;
+    color:var(--muted);
+    font-variant-numeric:tabular-nums;
     min-width:70px;
     text-align:right;
   }
   .spacer{ flex:1 1 auto; }
 
   ::-webkit-scrollbar{ width:8px; height:8px; }
-  ::-webkit-scrollbar-track{ background:var(--bg); }
+  ::-webkit-scrollbar-track{ background:var(--surface); }
   ::-webkit-scrollbar-thumb{ background:var(--border); }
 </style>
 </head>
@@ -441,39 +438,39 @@
     <canvas id="glcanvas"></canvas>
     <div id="badges"></div>
     <div id="toolbar">
-      <a href="index.html" id="backBtn" title="Back to site">← DENNY RYAN</a>
-      <button id="recordBtn" title="Record canvas to .webm">RECORD</button>
-      <button id="screenshotBtn" title="Save current frame as .png">SCREENSHOT</button>
+      <a href="index.html" id="backBtn" title="Back to site">← Denny Ryan</a>
+      <button id="recordBtn" title="Record canvas to .webm">Record</button>
+      <button id="screenshotBtn" title="Save current frame as .png">Screenshot</button>
     </div>
   </div>
 
   <div id="sources">
-    <div class="source-slot" data-index="0"><span class="source-num">1</span><span class="source-label">DROP FILE</span></div>
-    <div class="source-slot" data-index="1"><span class="source-num">2</span><span class="source-label">DROP FILE</span></div>
-    <div class="source-slot" data-index="2"><span class="source-num">3</span><span class="source-label">DROP FILE</span></div>
-    <div class="source-slot" data-index="3"><span class="source-num">4</span><span class="source-label">DROP FILE</span></div>
+    <div class="source-slot" data-index="0"><span class="source-num">1</span><span class="source-label">Drop file</span></div>
+    <div class="source-slot" data-index="1"><span class="source-num">2</span><span class="source-label">Drop file</span></div>
+    <div class="source-slot" data-index="2"><span class="source-num">3</span><span class="source-label">Drop file</span></div>
+    <div class="source-slot" data-index="3"><span class="source-num">4</span><span class="source-label">Drop file</span></div>
   </div>
 
   <div id="controls" class="expanded">
-    <button id="panelToggle">CONTROLS ▾</button>
+    <button id="panelToggle">Controls ▾</button>
     <div id="panelBody">
       <div id="mixer">
         <div class="mixer-row">
-          <span class="mixer-label">BUS A</span>
+          <span class="mixer-label">Bus A</span>
           <button class="mixer-btn" data-bus="A" data-src="0">1</button>
           <button class="mixer-btn" data-bus="A" data-src="1">2</button>
           <button class="mixer-btn" data-bus="A" data-src="2">3</button>
           <button class="mixer-btn" data-bus="A" data-src="3">4</button>
         </div>
         <div class="mixer-row">
-          <span class="mixer-label">BUS B</span>
+          <span class="mixer-label">Bus B</span>
           <button class="mixer-btn" data-bus="B" data-src="0">1</button>
           <button class="mixer-btn" data-bus="B" data-src="1">2</button>
           <button class="mixer-btn" data-bus="B" data-src="2">3</button>
           <button class="mixer-btn" data-bus="B" data-src="3">4</button>
         </div>
         <div class="mixer-row">
-          <span class="mixer-label">CROSSFADE</span>
+          <span class="mixer-label">Crossfade</span>
           <span class="val">A</span>
           <input type="range" id="crossfade" min="0" max="100" value="0">
           <span class="val">B</span>
@@ -482,17 +479,17 @@
       </div>
       <div id="effectsList"></div>
       <div id="actions">
-        <button id="randomizeBtn">RANDOMIZE [SPACE]</button>
-        <button id="clearBtn">CLEAR ALL [R]</button>
+        <button id="randomizeBtn">Randomise (Space)</button>
+        <button id="clearBtn">Clear all (R)</button>
         <div class="auto-group">
-          <button id="autoBtn">AUTO [A]</button>
+          <button id="autoBtn">Auto (A)</button>
           <select id="autoInterval">
-            <option value="2">2S</option>
-            <option value="5" selected>5S</option>
-            <option value="10">10S</option>
-            <option value="30">30S</option>
+            <option value="2">2s</option>
+            <option value="5" selected>5s</option>
+            <option value="10">10s</option>
+            <option value="30">30s</option>
           </select>
-          <span id="countdown">NEXT: --</span>
+          <span id="countdown">Next: –</span>
         </div>
       </div>
     </div>
@@ -669,7 +666,7 @@
   panelToggle.addEventListener('click', () => {
     controlsPanel.classList.toggle('collapsed');
     const collapsed = controlsPanel.classList.contains('collapsed');
-    panelToggle.textContent = collapsed ? 'CONTROLS ▴' : 'CONTROLS ▾';
+    panelToggle.textContent = collapsed ? 'Controls ▴' : 'Controls ▾';
   });
 
   // ---------------------------------------------------------------------
@@ -712,7 +709,7 @@
       randomize();
       countdown = autoSeconds;
     }
-    countdownEl.textContent = 'NEXT: ' + countdown + 'S';
+    countdownEl.textContent = 'Next: ' + countdown + 's';
   }
 
   function setAuto(on){
@@ -722,10 +719,10 @@
     if (autoActive) {
       autoSeconds = parseInt(autoInterval.value, 10);
       countdown = autoSeconds;
-      countdownEl.textContent = 'NEXT: ' + countdown + 'S';
+      countdownEl.textContent = 'Next: ' + countdown + 's';
       autoTimer = setInterval(tickCountdown, 1000);
     } else {
-      countdownEl.textContent = 'NEXT: --';
+      countdownEl.textContent = 'Next: –';
     }
   }
 
@@ -733,7 +730,7 @@
   autoInterval.addEventListener('change', () => {
     autoSeconds = parseInt(autoInterval.value, 10);
     countdown = autoSeconds;
-    if (autoActive) countdownEl.textContent = 'NEXT: ' + countdown + 'S';
+    if (autoActive) countdownEl.textContent = 'Next: ' + countdown + 's';
   });
 
   // ---------------------------------------------------------------------
@@ -1303,7 +1300,7 @@
 
   function updateRecordLabel(){
     const elapsed = Date.now() - recordStart;
-    recordBtn.innerHTML = '<span class="rec-dot"></span> STOP &middot; ' + formatDuration(elapsed);
+    recordBtn.innerHTML = '<span class="rec-dot"></span> Stop &middot; ' + formatDuration(elapsed);
   }
 
   function startRecording(){
@@ -1352,7 +1349,7 @@
     }
     recording = false;
     recordBtn.classList.remove('active');
-    recordBtn.textContent = 'RECORD';
+    recordBtn.textContent = 'Record';
     if (recordTimerHandle) { clearInterval(recordTimerHandle); recordTimerHandle = null; }
   }
 
@@ -1379,7 +1376,7 @@
   });
 
   // Initial state
-  recordBtn.textContent = 'RECORD';
+  recordBtn.textContent = 'Record';
   syncUIFromState();
 })();
 </script>
